@@ -1,0 +1,57 @@
+{
+  "note": "Scenario help scripts from missionhelp.ini. croMag1Help = retail [Help] section (Cro-Magnon Scenario 1). demoHelp = retail [DemoHelp] (16 turns). demoInstallerHelp = demo-installer [DemoHelp] variant (16 turns, different turn numbering). Text paraphrased-condensed; turn numbers preserved.",
+  "croMag1Help": {
+    "title": "Cro-Magnon Scenario 1 (Training)",
+    "steps": [
+      { "turn": 1,    "text": "Assign jobs to your tribesmen. The menu has four tabs: Unit, Construction, Research, and Magic (blank — no magic in this scenario). Select units by click or drag-box. Assign Gatherers, then click a tree for wood and dark grey stone for stone." },
+      { "turn": 300,  "text": "Select idle units and click Research on the Unit tab, then the Research tab. The Raft track researches Rafts first, then a Wood Carving bonus — more wood per bundle returned to the carving hut." },
+      { "turn": 550,  "text": "Food '+4' means room for 4 more people. You must build a Hut before breeding. Construction tab → Hut; placement hexes show green/yellow/orange validity. Select a fast unit, set Builder, and they build it." },
+      { "turn": 1200, "text": "Select builder + researcher, click Parent (heart). Newborns auto-walk to the campfire and research. After x2/x3 Wood Carving, research Roads for stone-gathering bonuses." },
+      { "turn": 1900, "text": "When food surplus hits zero, Parents idle outside huts. Build more wheat fields (grass/dirt only), yak corrals (most terrain), beehives (small footprint, marginal defense)." },
+      { "turn": 2700, "text": "Objective: grow to twenty tribesmen. Keep two units breeding, build food structures, then send Warriors to explore — build rafts to reach southern islands." },
+      { "turn": 3800, "text": "At twenty tribesmen you get the victory dialog: Gloat to keep exploring, or Next scenario to advance." }
+    ]
+  },
+  "demoHelp": {
+    "title": "Demo Scenario Help",
+    "steps": [
+      { "turn": 1,    "text": "Start with four tribesmen and a small village. First job: make a male and female Parents (heart icon on Unit tab). Right-click deselects; right-clicking a unit selects only it. You start with 10 wood and 10 stone." },
+      { "turn": 400,  "text": "Build a food structure immediately — wheat field, yak corral, or beehive. More food = larger population. Construction tab → pick building → green/yellow/orange hexes → click to place signpost → set a unit to Builder." },
+      { "turn": 1200, "text": "Newborns auto-walk to the campfire and research. Research tab → pick a technology; the Raft track gives Rafts then Wood Carving bonus." },
+      { "turn": 1600, "text": "Assign two Gatherers (Unit tab → Gather icon). Click a tree for wood; stone is the dark grey rock on the east side." },
+      { "turn": 2300, "text": "You can research Roads anytime — enables road building and later stone-gathering bonuses." },
+      { "turn": 2700, "text": "Food surplus shrinks as population grows; at zero, Parents wait outside huts. Build more food structures." },
+      { "turn": 3300, "text": "Wheat fields only build on grass/dirt. Yak corrals work on most terrain; beehives are small and give marginal defense." },
+      { "turn": 3700, "text": "Build a raft: Construction → raft icon → scroll to water's edge until green hexes appear (rafts must be on water) → place marker." },
+      { "turn": 4300, "text": "Explore with Warriors — they reveal the darkness as they walk." },
+      { "turn": 4700, "text": "Equip warriors first: select units, click a weapon icon. Cro-Magnon men carry bow & arrow; women carry boomerang. When the raft is ready, select units and left-click the raft to board." },
+      { "turn": 5300, "text": "To use magic you need a religious structure — you have a Totem Pole. Set tribesmen to Worshipper (Unit tab → Worship icon); they pray and generate mana shown by the storm cloud icon." },
+      { "turn": 6200, "text": "For more than 100 mana, build additional totem poles, altars, or a temple." },
+      { "turn": 7200, "text": "Magic tab shows all spells available this scenario; usable ones have a button border, hover shows mana cost. Click spell → click target; red X cursor = invalid. Casting deducts mana." },
+      { "turn": 7700, "text": "Magic options: Sacrifice (mana for a tribesman), Reclaim (destroy building, recover 1/4 resources), Create Hero (male: +Strength/+Armor), Create Shaman (female: 2x Spirit), Create Totem (100 mana), Altar (200), Temple (1000)." },
+      { "turn": 8000, "text": "Eagle Sight and Water Walking target your own units; Lightning Bolt and Meteor are offensive. Lightning is weaker vs armor but more accurate; Meteor usually destroys its target in one shot." },
+      { "turn": 8700, "text": "Destroy the entire enemy tribe for 'You Win!' — Gloat to keep playing, or Next scenario to finish the demo." }
+    ]
+  },
+  "demoInstallerHelp": {
+    "title": "Demo Scenario Help (demo-installer variant)",
+    "steps": [
+      { "turn": 100,  "text": "Four tribesmen and a decent village. Assign Gatherers via Unit → Gatherer; click trees or dark grey rock. Menu tabs: Unit, Construction, Research, Magic." },
+      { "turn": 1200, "text": "Set two Thinkers — they research at the campfire. Research tab → pick a track; finished tracks auto-advance (Roads → Improved Stone Carving)." },
+      { "turn": 1600, "text": "Redirect research anytime, e.g. to rafts for wood bonuses." },
+      { "turn": 1700, "text": "Improved Stone Carving gives gatherers bonuses on stone." },
+      { "turn": 2000, "text": "You start with +4 Food = four free births. Pair a male and female → Parent (heart) → they breed in a hut. Breed for better stats." },
+      { "turn": 2200, "text": "Newborns become Thinkers automatically; reassign as Gatherer/Builder/Hunter as needed." },
+      { "turn": 2500, "text": "At zero food, Parents idle outside huts — build Wheat Fields, Yak Corrals, Bee Hives. Wheat is best (researchable bonus) but needs grass; corrals fit most terrain; hives fit anywhere." },
+      { "turn": 2700, "text": "Construction menu → place signposts for Yak Corral, Beehive, Wheat Field. Set two Builders (axe icon); they auto-build with resources." },
+      { "turn": 3000, "text": "Explore: set Warriors and send them out to reveal darkness. Build a raft on water (green hexagon at shore) to cross." },
+      { "turn": 3500, "text": "Highlight tribesmen, click the raft to board." },
+      { "turn": 4500, "text": "Southern island has dangerous wildlife — bring a large force or scout more coastline for a better landing." },
+      { "turn": 5000, "text": "Magic needs a religious building (you have a Totem Pole). Set Worshippers → they pray; mana icon tops the screen; totem max = 100 mana." },
+      { "turn": 5500, "text": "Magic tab lists all scenario spells; hover shows mana cost (Eagle Sight = 100). Red X cursor = invalid target; casts deplete mana and tint the target." },
+      { "turn": 5700, "text": "All options: Sacrifice (mana = Spirit), Reclaim (1/4 resources back), Create Hero (male: +Str/+Armor), Create Shaman (female: 2x Spirit), Create Totem/Altar/Temple (100/200/1000 mana)." },
+      { "turn": 5900, "text": "Eagle Sight & Water Walking = allies; Lightning Bolt & Meteor = enemies. Lightning weaker vs armor, more accurate; Meteor usually kills, less accurate." },
+      { "turn": 8000, "text": "Kill all enemy tribesmen for 'You win!' — Gloat to keep exploring or quit." }
+    ]
+  }
+}

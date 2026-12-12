@@ -1,0 +1,73 @@
+{
+  "note": "Campaigns and missions transcribed from objectives.ini (Release 1.2). Text paraphrased/condensed; synopses preserve all factual content. Difficulty per text.ini 334-336.",
+  "demo": {
+    "id": "demo",
+    "title": "Hearth Banner Keep — Demo",
+    "difficulty": "demo",
+    "missions": [
+      {
+        "id": "demo_1",
+        "title": "Hearth Banner Keep",
+        "name": "Demo",
+        "objective": "Learn to use the Meteor spell, and defeat the Neanderthals.",
+        "synopsis": "The tribe has built a strong village and raised a totem pole, but there can be no peace while the Neanderthals threaten them. The Neanderthals have built their village to the south, fortifying it with a stout fence and rock idols.",
+        "helpScript": "demoHelp",
+        "lockedSpells": []
+      }
+    ]
+  },
+  "cromagnon": {
+    "id": "cromagnon",
+    "title": "Cro-Magnon Campaign",
+    "religion": "SKY",
+    "difficulty": "low",
+    "missions": [
+      { "id": "cm_1", "title": "Cromagnon 1", "name": "Be Fruitful and Multiply", "objective": "Build up your village to twenty tribesmen.", "synopsis": "The tribe of Cro-Magnons settled on a small island that was green and inviting. The village elders ordered the tribe to expand their numbers to grow strong.", "helpScript": "croMag1Help", "lockedSpells": [] },
+      { "id": "cm_2", "title": "Cromagnon 2", "name": "Over the Water", "objective": "Build an Armory and rafts, then sail to the southern island to defeat the Neanderthals.", "synopsis": "The tribe settled on a new island, rich with resources and life. To the south lay a deadly menace: a Neanderthal tribe armed with powerful weapons.", "lockedSpells": [] },
+      { "id": "cm_3", "title": "Cromagnon 3", "name": "Siege the Day", "objective": "Use catapults and javelin throwers to defeat the Neanderthals to the east.", "synopsis": "The tribe expanded to a new island, but the Neanderthals kept this island as their own, defended by rock idols and walls.", "lockedSpells": [] },
+      { "id": "cm_4", "title": "Cromagnon 4", "name": "Charge of the Bucket Brigade", "objective": "Learn to use poison, medicine, tar, and water buckets. Rescue the shaman and escort her to the temple.", "synopsis": "The Sky god gave the tribe a shaman and a temple, but the jealous Earth god helped the Neanderthals kidnap the shaman.", "lockedSpells": ["water_cistern", "poison_cistern", "medicine_cistern", "tar_cistern"] },
+      { "id": "cm_5", "title": "Cromagnon 5", "name": "Barbarians at the Gate", "objective": "Worship and gather bone to raise mana. Use basic spells, heroes, and shamans to defend against the Saurians.", "synopsis": "The Sky god gave the tribe more powerful magic; they built a village to worship and raise mana, but Saurians also occupied the island.", "lockedSpells": [] },
+      { "id": "cm_6", "title": "Cromagnon 6", "name": "Mars Needs Women", "objective": "Learn to use the Water Walking spell, rescue the tribe's women, and destroy the Saurians.", "synopsis": "The tribe moved to a treeless island; vengeful Saurians kidnapped the tribe's women to an island to the west.", "lockedSpells": [] },
+      { "id": "cm_7", "title": "Cromagnon 7", "name": "Land of the Lost", "objective": "Learn to use the Lightning spell, and defeat the Neanderthals.", "synopsis": "With the Saurians in retreat, the tribe built a new village and temple, but the heavily fortified Neanderthals returned.", "lockedSpells": [] },
+      { "id": "cm_8", "title": "Cromagnon 8", "name": "Cramped Quarters", "objective": "Learn to use the Meteor spell, defeat both the Saurians and Neanderthals.", "synopsis": "The tribe built on a lofty remote island; enemy Saurian and Neanderthal warriors and magics were close at hand.", "lockedSpells": [] },
+      { "id": "cm_9", "title": "Cromagnon 9", "name": "The Gods Must Be Crazy", "objective": "Learn to use Geyser spell. Use Heroes, Shamans, and magic to defeat the Saurians and Neanderthals.", "synopsis": "The Sky god led the tribe to a lush volcanic isle; Earth and Death gods claimed neighboring atolls for their peoples.", "lockedSpells": [] },
+      { "id": "cm_10", "title": "Cromagnon 10", "name": "Extinction", "objective": "Learn to use new Tornado spell. Mine the gold and use it to help destroy the Saurians and Neanderthals for the final victory.", "synopsis": "An all-out war in snowy northern lands; the tribe found a glittering new source of great magical power.", "lockedSpells": [] }
+    ]
+  },
+  "neanderthal": {
+    "id": "neanderthal",
+    "title": "Neanderthal Campaign",
+    "religion": "EARTH",
+    "difficulty": "high",
+    "missions": [
+      { "id": "nm_1", "title": "Neanderthal 1", "name": "Tastes Like Chicken", "objective": "Build a strong village and an armory and defeat the Saurians.", "synopsis": "The tribe began its existence fighting for survival against the evil Saurians who lived to the east.", "lockedSpells": [] },
+      { "id": "nm_2", "title": "Neanderthal 2", "name": "Idol Threat", "objective": "Defend against the Cro-Magnon attacks.", "synopsis": "The peaceful tribe settled on a new island; Cro-Magnon scouts were seen in southern waters, armed with explosive boulders and stone idols.", "lockedSpells": [] },
+      { "id": "nm_3", "title": "Neanderthal 3", "name": "Golems in the Mist", "objective": "Find the Saurian village and destroy them completely.", "synopsis": "The village elders learned to create huge walking stone golems to defend the tribe against the Saurian enemy.", "lockedSpells": [] },
+      { "id": "nm_4", "title": "Neanderthal 4", "name": "Promised Land", "objective": "Locate the Shaman and activate the temple.", "synopsis": "The tribe settled a barren dry land; a shaman sent by the Earth god awaited in a hidden temple in a lush promised land.", "lockedSpells": [] },
+      { "id": "nm_5", "title": "Neanderthal 5", "name": "Venus Needs Men", "objective": "Liberate the men and defeat the Cro-Magnons.", "synopsis": "Cro-Magnon amazons kidnapped the tribe's males; the females had to rescue them with courage and Earth magic.", "lockedSpells": [] },
+      { "id": "nm_6", "title": "Neanderthal 6", "name": "Gold Rush", "objective": "Build a strong and thriving village, and defeat the Saurians who lurk nearby.", "synopsis": "The lush island dried and became desolate; the Earth god prophesied gold could save the tribe.", "lockedSpells": [] },
+      { "id": "nm_7", "title": "Neanderthal 7", "name": "Stoned", "objective": "Wipe out the Cro-Magnon and Saurian enemies.", "synopsis": "A new island with no stone and aggressive enemies; the Earth god provided a means to create stone for the wise.", "lockedSpells": [] },
+      { "id": "nm_8", "title": "Neanderthal 8", "name": "Hot Time", "objective": "Kill all the Cro-Magnons.", "synopsis": "The Earth god gave the elders a spell to bind two islands together — useless unless the Cro-Magnons fell.", "lockedSpells": [] },
+      { "id": "nm_9", "title": "Neanderthal 9", "name": "Shaky Ground", "objective": "Defeat all enemies. The Earth has many powers to help you win.", "synopsis": "Cro-Magnons and Saurians allied and cut off the shamans; the tribe had to reach the temple and defeat their enemies.", "lockedSpells": [] },
+      { "id": "nm_10", "title": "Neanderthal 10", "name": "Armageddon", "objective": "Exterminate all Cro-Magnons and Saurians from the face of the Earth.", "synopsis": "A climactic struggle in a frozen northern wasteland against Cro-Magnons and Saurians dedicated to the tribe's destruction.", "lockedSpells": [] }
+    ]
+  },
+  "saurian": {
+    "id": "saurian",
+    "title": "Saurian Campaign",
+    "religion": "DEATH",
+    "difficulty": "medium",
+    "missions": [
+      { "id": "sr_1", "title": "Saurian 1", "name": "The Other White Meat", "objective": "Protect the nests and defeat the Cro-Magnons.", "synopsis": "The tribe settled on a lush green island, but their nests were threatened by evil Cro-Magnons.", "lockedSpells": [] },
+      { "id": "sr_2", "title": "Saurian 2", "name": "Empty Nest", "objective": "Hatch a pterodactyl and a raptor by capturing the eggs and hatching them at the tribe's nests.", "synopsis": "Wild dinosaurs threatened the tribe; their eggs, brought to the nests, would hatch loyal servants.", "lockedSpells": [] },
+      { "id": "sr_3", "title": "Saurian 3", "name": "Where 'Dactyls Dare", "objective": "Research T-Rex breeding and use the T-Rexes to destroy the Neanderthals living to the north.", "synopsis": "Raptors and pterodactyls served the tribe, but the T-Rex would not let her eggs be taken; pterodactyls had to retrieve them from a northern mesa.", "lockedSpells": [] },
+      { "id": "sr_4", "title": "Saurian 4", "name": "Might Against Magic", "objective": "Defeat both the Cro-Magnons and Neanderthals. Win the battle and the Death god will reward the tribe with magical powers.", "synopsis": "A band of the tribe faced Neanderthal and Cro-Magnon magics with only courage and wits.", "lockedSpells": ["all"] },
+      { "id": "sr_5", "title": "Saurian 5", "name": "Storming the Castle", "objective": "Invade the fort. Defeat the Neanderthals.", "synopsis": "Neanderthals built a fort surrounded by rock idols that had to be eliminated for the nests' survival.", "lockedSpells": [] },
+      { "id": "sr_6", "title": "Saurian 6", "name": "Assassination", "objective": "Find and assassinate the Cro-Magnon hero by using the Immolate spell.", "synopsis": "Cro-Magnons sent a hero to ally with the Neanderthals; the tribe had to kill him before the alliance was forged.", "lockedSpells": [] },
+      { "id": "sr_7", "title": "Saurian 7", "name": "Fire Fight", "objective": "Burn the Cro-Magnons out of their lairs with the Inferno spell.", "synopsis": "Cro-Magnons hid in northern forests; the Death god knew their greatest weakness: fire.", "lockedSpells": [] },
+      { "id": "sr_8", "title": "Saurian 8", "name": "Sticky Situation", "objective": "Use the Tarpit spell to defeat the Neanderthals.", "synopsis": "A huge Neanderthal army threatened to overrun the tribe's village.", "lockedSpells": [] },
+      { "id": "sr_9", "title": "Saurian 9", "name": "Bring Out Your Dead", "objective": "Death is your friend. Defeat both Neanderthal and Cro-Magnon enemies.", "synopsis": "In grave danger from Earth magic and heavy weapons, the tribe turned to the Death god, who gave them bone — a powerful new resource.", "lockedSpells": [] },
+      { "id": "sr_10", "title": "Saurian 10", "name": "The Last Supper", "objective": "Defeat the Cro-Magnons and Neanderthals and the world belongs to you.", "synopsis": "In an icy northern wasteland, a battle to the death using brute strength and magic.", "lockedSpells": [] }
+    ]
+  }
+}

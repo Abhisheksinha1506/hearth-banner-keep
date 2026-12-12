@@ -1,0 +1,2 @@
+test: cd game && npm test
+build: cd game && npm run build

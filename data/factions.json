@@ -1,0 +1,67 @@
+{
+  "note": "Faction/religion metadata. Difficulty labels stated (text.ini 334-336); AI scaling is original design.",
+  "factions": {
+    "cromagnon": {
+      "name": "Cro-Magnon",
+      "religion": "SKY",
+      "campaignDifficulty": "low",
+      "unitPrefix": "cromagnon",
+      "maleWeapon": "bow",
+      "femaleWeapon": "boomerang",
+      "maleUnit": "cromagnon_male",
+      "femaleUnit": "cromagnon_female",
+      "shamanUnit": "cromagnon_shaman",
+      "hut": "cromagnon_hut",
+      "carver": "cromagnon_carver",
+      "armory": "cromagnon_armory",
+      "palette": { "skin": "#d9b48f", "cloth": "#7a5c3e", "accent": "#4f7fb5" }
+    },
+    "neanderthal": {
+      "name": "Neanderthal",
+      "religion": "EARTH",
+      "campaignDifficulty": "high",
+      "unitPrefix": "neanderthal",
+      "maleWeapon": "club",
+      "femaleWeapon": "thrown_axe",
+      "maleUnit": "neanderthal_male",
+      "femaleUnit": "neanderthal_female",
+      "shamanUnit": "neanderthal_shaman",
+      "hut": "neanderthal_hut",
+      "carver": "neanderthal_carver",
+      "armory": "neanderthal_armory",
+      "palette": { "skin": "#8a7a66", "cloth": "#5c4a38", "accent": "#7a8a4a" }
+    },
+    "saurian": {
+      "name": "Saurian",
+      "religion": "DEATH",
+      "campaignDifficulty": "medium",
+      "unitPrefix": "saurian",
+      "maleWeapon": "sword_shield",
+      "femaleWeapon": "javelin",
+      "maleUnit": "saurian_female",
+      "femaleUnit": "saurian_female",
+      "shamanUnit": "saurian_shaman",
+      "hut": "dinosaur_nest",
+      "carver": "saurian_carver",
+      "armory": "saurian_armory",
+      "palette": { "skin": "#6a7a4a", "cloth": "#3e4a2e", "accent": "#8a3a3a" },
+      "note": "Saurians are female-only per source data (text.ini 'Saurian Female'); males fielded as same unit type."
+    }
+  },
+  "religions": {
+    "EARTH": { "name": "Earth", "godColor": "#7a8a4a", "signatureSpells": ["Land Bridge", "Earthquake", "Volcano"] },
+    "SKY":   { "name": "Sky",   "godColor": "#4f7fb5", "signatureSpells": ["Geyser", "Tornado", "Meteor"] },
+    "DEATH": { "name": "Death", "godColor": "#6a3a5a", "signatureSpells": ["Inferno", "Raise Dead", "Plague"] }
+  },
+  "manaTiers": {
+    "totem":  100,
+    "altar":  200,
+    "temple": 1000
+  },
+  "difficultyAi": {
+    "low":    { "aiAggression": 0.6, "aiResourceBonus": 0.8 },
+    "medium": { "aiAggression": 0.8, "aiResourceBonus": 1.0 },
+    "high":   { "aiAggression": 1.0, "aiResourceBonus": 1.2 },
+    "note": "AI scaling values are original design — sources give no AI parameters."
+  }
+}

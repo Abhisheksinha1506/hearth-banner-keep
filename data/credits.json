@@ -1,0 +1,59 @@
+{
+  "note": "Developer credits of the 1999 game that inspired this project.",
+  "company": "Original studio",
+  "sections": {
+    "direction": [
+      "Benjamin Ellinger"
+    ],
+    "technologyDevelopment": [
+      "Steve Beeman"
+    ],
+    "programming": [
+      "Jonah Ellinger",
+      "Benjamin Ellinger",
+      "Aaron Hunter",
+      "Bryce Maryott"
+    ],
+    "art": [
+      "Denis Loubet",
+      "Sterling Brucks",
+      "Jeff Dee",
+      "Paul Tidwell",
+      "Todd Yarbrough"
+    ],
+    "design": [
+      "Ellen Guon Beeman",
+      "Stephen Beeman",
+      "Jeff Dee",
+      "Benjamin Ellinger",
+      "Lisa Smith"
+    ],
+    "production": [
+      "Lisa Smith"
+    ],
+    "playtesting": [
+      "Ray Morriss"
+    ],
+    "businessAffairs": [
+      "Ellen Guon Beeman",
+      "Paul Kohler"
+    ],
+    "voiceDirection": [
+      "Beth Kaufman"
+    ],
+    "characterVoices": [
+      "Colin Hussey",
+      "Jenna Wong Logan",
+      "Peter S. Macon",
+      "Sean P. Owens",
+      "Sue Walton"
+    ],
+    "music": [
+      "Team FAT — Dave Govett, Joe McDermott, Kevin Phelan, George Sanger"
+    ]
+  },
+  "publishers": {
+    "retail": "Original publisher",
+    "demo": "Original demo publisher"
+  }
+}

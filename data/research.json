@@ -1,0 +1,85 @@
+{
+  "note": "Research tracks named in text.ini. Costs/durations unknown in sources — all values here are ORIGINAL DESIGN placeholders pending balance pass (wiki/12). 'next' arrays model the documented auto-advance 'Next In Branch' behavior.",
+  "tracks": {
+    "roads": {
+      "name": "Roads",
+      "description": "Allows building roads; later bonuses in gathering stone.",
+      "nodes": [
+        { "id": "roads_1", "name": "Roads", "cost": 100, "duration": 30, "effects": { "unlockBuilding": "road" } },
+        { "id": "roads_2", "name": "Improved Stone Gathering", "cost": 150, "duration": 45, "effects": { "stoneGatherBonus": 1 } }
+      ]
+    },
+    "wood_carving": {
+      "name": "Wood Carving",
+      "description": "Increases wood gathered per bundle returned to the carving hut.",
+      "nodes": [
+        { "id": "wc_1", "name": "Wood Carving x2", "cost": 100, "duration": 30, "effects": { "woodGatherMultiplier": 2 } },
+        { "id": "wc_2", "name": "Wood Carving x3", "cost": 200, "duration": 60, "effects": { "woodGatherMultiplier": 3 } }
+      ]
+    },
+    "stone_carving": {
+      "name": "Stone Carving",
+      "description": "Increases stone gathered per bundle.",
+      "nodes": [
+        { "id": "sc_1", "name": "Improved Stone Carving", "cost": 100, "duration": 30, "effects": { "stoneGatherBonus": 1 } },
+        { "id": "sc_2", "name": "Stone Carving x2", "cost": 200, "duration": 60, "effects": { "stoneGatherMultiplier": 2 } }
+      ]
+    },
+    "raft": {
+      "name": "Raft",
+      "description": "Researches Rafts first, then the first Wood Carving bonus (per help script).",
+      "nodes": [
+        { "id": "raft_1", "name": "Raft", "cost": 100, "duration": 30, "effects": { "unlockVehicle": "raft" } },
+        { "id": "raft_2", "name": "Wood Carving Bonus", "cost": 100, "duration": 30, "effects": { "woodGatherBonus": 1 } }
+      ]
+    },
+    "agriculture": {
+      "name": "Agriculture",
+      "description": "Food building bonuses (Improved Wheat Field, Wheat Bonus).",
+      "nodes": [
+        { "id": "ag_1", "name": "Improved Wheat Field", "cost": 100, "duration": 30, "effects": { "wheatFoodBonus": 1 } },
+        { "id": "ag_2", "name": "Wheat Bonus", "cost": 150, "duration": 45, "effects": { "wheatFoodBonus": 2 } }
+      ]
+    },
+    "beekeeping": {
+      "name": "Beekeeping",
+      "description": "Beehive improvements.",
+      "nodes": [
+        { "id": "bk_1", "name": "Beehive Bonus", "cost": 100, "duration": 30, "effects": { "beehiveFoodBonus": 1 } }
+      ]
+    },
+    "animal_husbandry": {
+      "name": "Animal Husbandry",
+      "description": "Yak corral improvements.",
+      "nodes": [
+        { "id": "ah_1", "name": "Yak Corral Bonus", "cost": 100, "duration": 30, "effects": { "yakFoodBonus": 1 } }
+      ]
+    },
+    "military": {
+      "name": "Military",
+      "description": "Weapon damage, refill rate, heavy weapons, siege.",
+      "nodes": [
+        { "id": "mil_1", "name": "Weapon Damage", "cost": 200, "duration": 60, "effects": { "weaponDamageBonus": 1 } },
+        { "id": "mil_2", "name": "Refill Rate", "cost": 150, "duration": 45, "effects": { "refillRateBonus": 1 } },
+        { "id": "mil_3", "name": "Heavy Weapon", "cost": 250, "duration": 75, "effects": { "unlockUnit": "catapult" } },
+        { "id": "mil_4", "name": "Javelin Thrower", "cost": 250, "duration": 75, "effects": { "unlockVehicle": "javelin_thrower" } }
+      ]
+    },
+    "dinosaurs": {
+      "name": "Dinosaur Breeding",
+      "description": "Raptor, Pterodactyl, and T-Rex breeding research (Saurian campaign).",
+      "nodes": [
+        { "id": "dn_1", "name": "Raptor Breeding", "cost": 300, "duration": 90, "effects": { "unlockUnit": "raptor" } },
+        { "id": "dn_2", "name": "Pterodactyl Breeding", "cost": 300, "duration": 90, "effects": { "unlockUnit": "pterodactyl" } },
+        { "id": "dn_3", "name": "T-Rex Breeding", "cost": 500, "duration": 120, "effects": { "unlockUnit": "trex" } }
+      ]
+    },
+    "economy": {
+      "name": "Economy",
+      "description": "Gold bonus and magic-resource mining.",
+      "nodes": [
+        { "id": "ec_1", "name": "Gold Bonus", "cost": 300, "duration": 90, "effects": { "goldYieldBonus": 1 } }
+      ]
+    }
+  }
+}

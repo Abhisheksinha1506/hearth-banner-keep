@@ -1,0 +1,96 @@
+{
+  "note": "Key UI strings. Proper nouns kept verbatim (facts); prose paraphrased where practical. Source: text.ini keys cited.",
+  "jobs": {
+    "guard": "Guard", "sentry": "Sentry", "warrior": "Warrior",
+    "gatherer": "Gatherer", "builder": "Builder", "thinker": "Thinker",
+    "worshipper": "Worshipper", "parent": "Parent", "noJob": "No Job",
+    "hero": "Hero", "shaman": "Shaman", "zombie": "Zombie"
+  },
+  "resources": {
+    "food": "Food", "stone": "Stone", "wood": "Wood", "bone": "Bone",
+    "gold": "Gold", "silver": "Silver", "mana": "Mana"
+  },
+  "stats": {
+    "strength": "Strength", "speed": "Speed", "smarts": "Smarts",
+    "spirit": "Spirit", "armor": "Armor", "damage": "Damage"
+  },
+  "ui": {
+    "researching": "Researching", "nextInBranch": "Next In Branch",
+    "selectUnit": "Select Unit", "selectStructure": "Select Structure",
+    "massSelection": "Mass Selection", "carvingMultiples": "Carving Multiples",
+    "gameSpeed": "Game Speed", "slow": "Slow", "normal": "Normal", "fast": "Fast",
+    "effectsLevel": "Effects Level", "low": "Low", "high": "High",
+    "autoHelp": "Auto Help", "on": "On", "off": "Off",
+    "unitIcons": "Unit Icons", "alwaysOn": "Always On",
+    "messageBuffer": "Size Of Message Buffer",
+    "adviceMessages": "Advice Messages", "transient": "Transient",
+    "warningMessages": "Warning Messages", "opponentMessages": "Opponent Messages",
+    "systemMessages": "System Messages",
+    "saveGame": "Save Game", "loadGame": "Load Game", "quickSave": "Quick Save",
+    "help": "Help", "exit": "Exit", "restart": "Restart",
+    "scenarioObjectives": "Scenario Objectives", "contents": "Contents",
+    "whatsThis": "What's This", "about": "About Hearth Banner Keep",
+    "youWon": "You have won!", "youLost": "You have lost!",
+    "gloat": "Gloat", "mourn": "Mourn", "nextScenario": "Next Scenario",
+    "gamePaused": "Game Paused", "manaNeeded": "Mana Needed",
+    "maxMana": "Max Mana", "revealMap": "Reveal Map", "magicStone": "Magic Stone",
+    "reclaim": "Reclaim", "sacrifice": "Sacrifice", "disenchant": "Disenchant",
+    "createShaman": "Create Shaman", "createHero": "Create Hero",
+    "createTotem": "Create Totem", "createAltar": "Create Altar",
+    "selectSpell": "Select Spell", "selectHeroes": "Select Heros",
+    "selectShamans": "Select Shamans", "resetAllBuilds": "Reset All Builds",
+    "dropObject": "Drop Object", "getA": "Get A", "makeUnitA": "Make Unit A",
+    "selectByJob": "Select By Job", "selectByItem": "Select By Item",
+    "defaultJob": "Default Job", "defaultItem": "Default Item",
+    "multipleJobs": "Multiple Jobs", "multipleItems": "Multiple Items",
+    "inactive": "Inactive", "unavailable": "Unavailable",
+    "health": "Health", "geneticsBonus": "Genetics Bonus",
+    "thinkingPower": "Thinking Power", "combatPower": "Combat Power",
+    "damageBonus": "Damage Bonus", "worshippingPower": "Worshipping Power",
+    "prayingPower": "Praying Power", "resourcesUsed": "Resources Used",
+    "resourcesNeeded": "Resources Needed", "maxResources": "Maximum Resources",
+    "netResources": "Net Resources", "totalResources": "Total Resources",
+    "foodProduced": "Food Produced", "netFood": "Net Food",
+    "totalFood": "Total Food", "foodNeeded": "Food Needed",
+    "wheatFieldBonus": "Wheat Field Bonus"
+  },
+  "manaNotes": {
+    "totem": "Capacity: 100 Mana",
+    "altar": "Capacity: 200 Mana",
+    "temple": "Capacity: 1000 Mana",
+    "boneGold": "Bone or gold sacrificed at an altar generates 25 mana.",
+    "shamansTemple": "Only shamans can pray at temples, but they generate twice as much mana."
+  },
+  "buildingHints": {
+    "campfire": "Tribe members can get torches, or they can think, at a campfire.",
+    "armory": "Tribe members can get weapons from an armory.",
+    "totem": "Tribe members can pray at totem poles to generate mana.",
+    "cisternWater": "Tribe members can get buckets of water from this cistern.",
+    "cisternTar": "Tribe members can get buckets of tar from this cistern.",
+    "cisternPoison": "Tribe members can get buckets of poison from this cistern.",
+    "cisternMedicine": "Tribe members can get buckets of medicine from this cistern.",
+    "tower": "Tribe members in a tower can see and shoot farther.",
+    "shrine": "Rock shrines create explosive rocks that can be thrown or used as mines.",
+    "ruins": "Gatherers can collect resources from ruins."
+  },
+  "events": {
+    "tribeUnderAttack": "Your tribe is under attack!",
+    "discovered": "You have discovered %s",
+    "unitLost": "%s Lost!", "unitKilled": "%s Killed!", "unitDestroyed": "%s Destroyed!",
+    "completed": "%s completed.", "gameSaved": "Game Saved",
+    "needStoneWood": "You need stone and wood.", "needStone": "You need stone.",
+    "needWood": "You need wood.", "peace": "You have made peace with tribe %u.",
+    "war": "You have declared war on tribe %u."
+  },
+  "factions": {
+    "cromagnon": "Cromagnon", "neanderthal": "Neanderthal", "saurian": "Saurian",
+    "earth": "Earth", "sky": "Sky", "death": "Death"
+  },
+  "score": {
+    "score": "SCORE", "tribe": "Tribe", "totalMembers": "Total Tribe Members:",
+    "membersLost": "Tribe Members Lost:", "buildingsLost": "Tribe Buildings Lost:",
+    "enemiesKilled": "Enemies Killed:", "enemyBuildingsDestroyed": "Enemy Buildings Destroyed:",
+    "woodCollected": "Wood Collected:", "stoneCollected": "Stone Collected:",
+    "manaProduced": "Mana Produced:"
+  }
+}
