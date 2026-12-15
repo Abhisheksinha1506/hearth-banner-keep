@@ -5,57 +5,66 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Hearth Banner Keep</title>
   <style>
-    html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0e12; }
+    :root {
+      --panel: linear-gradient(180deg, rgba(52, 38, 26, .94), rgba(30, 22, 15, .94));
+      --edge: #a47c45; --gold: #f3d28a; --text: #f1e6d0; --muted: #c9b48f;
+      --font: 600 12.5px/1.5 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+    }
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #10131a; }
     #app { position: relative; width: 100vw; height: 100vh; }
     canvas { display: block; }
-    #hud {
-      position: absolute; top: 8px; left: 8px; z-index: 10;
-      font: 12px/1.5 ui-monospace, Menlo, monospace; color: #cfd6e4;
-      background: rgba(10, 14, 20, .72); border: 1px solid #2a3140;
-      border-radius: 6px; padding: 8px 12px; user-select: none;
-      pointer-events: none; white-space: pre;
+    #hud, #unitcard, #hint {
+      font: var(--font); color: var(--text); background: var(--panel);
+      border: 2px solid var(--edge); border-radius: 10px; user-select: none; pointer-events: none;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 230, 180, .18);
+      text-shadow: 0 1px 0 rgba(0, 0, 0, .6);
     }
+    #hud { position: absolute; top: 10px; left: 10px; z-index: 10; padding: 9px 14px; white-space: pre; }
+    #unitcard { position: absolute; top: 10px; right: 10px; z-index: 10; display: none; padding: 9px 14px; }
     #hint {
-      position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
-      z-index: 10; font: 12px ui-monospace, Menlo, monospace; color: #9fb0cc;
-      background: rgba(10, 14, 20, .72); border: 1px solid #2a3140;
-      border-radius: 6px; padding: 6px 14px; user-select: none; pointer-events: none;
-      max-width: 70vw; text-align: center;
-    }
-    #unitcard {
-      position: absolute; top: 8px; right: 8px; z-index: 10; display: none;
-      font: 12px/1.5 ui-monospace, Menlo, monospace; color: #cfd6e4;
-      background: rgba(10, 14, 20, .72); border: 1px solid #2a3140;
-      border-radius: 6px; padding: 8px 12px; user-select: none; pointer-events: none;
+      position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 10;
+      padding: 6px 16px; max-width: 70vw; text-align: center; color: var(--muted); font-size: 12px;
     }
     #bottombar {
-      position: absolute; bottom: 44px; left: 50%; transform: translateX(-50%);
-      z-index: 10; display: flex; gap: 6px; align-items: center;
+      position: absolute; bottom: 48px; left: 50%; transform: translateX(-50%); z-index: 10;
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 8px; align-items: center;
+      width: max-content; max-width: calc(100vw - 24px); box-sizing: border-box;
+      padding: 8px 12px; background: var(--panel); border: 2px solid var(--edge); border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 230, 180, .18);
     }
+    #jobs, #gather { display: flex; flex-wrap: wrap; gap: 4px; }
     #bottombar button {
-      font: 12px ui-monospace, Menlo, monospace; color: #cfd6e4;
-      background: rgba(10, 14, 20, .85); border: 1px solid #3a4256;
-      border-radius: 5px; padding: 5px 10px; cursor: pointer;
+      font: var(--font); color: var(--text); cursor: pointer; white-space: nowrap;
+      background: linear-gradient(180deg, #6b4f33, #4a3522); border: 1px solid #b08a52;
+      border-radius: 7px; padding: 4px 9px; box-shadow: 0 2px 0 #24190f, inset 0 1px 0 rgba(255, 230, 180, .25);
     }
-    #bottombar button:hover { background: rgba(40, 50, 70, .9); border-color: #5a6a8a; }
-    #gatherlabel { font: 11px ui-monospace, Menlo, monospace; color: #8a94ac; }
-    #buildmenu, #magicmenu {
-      font: 12px ui-monospace, Menlo, monospace; color: #cfd6e4; max-width: 200px;
-      background: rgba(10, 14, 20, .85); border: 1px solid #3a4256;
-      border-radius: 5px; padding: 4px 6px;
+    #bottombar button:hover { background: linear-gradient(180deg, #86653f, #5c432b); border-color: var(--gold); }
+    #bottombar button:active { transform: translateY(1px); box-shadow: 0 1px 0 #24190f; }
+    #gatherlabel { font: 800 10.5px/1 'Trebuchet MS', system-ui, sans-serif; letter-spacing: .08em; color: var(--gold); }
+    #buildmenu, #magicmenu, #researchmenu {
+      font: var(--font); color: var(--text); max-width: 200px; cursor: pointer;
+      background: #2c2016; border: 1px solid #b08a52; border-radius: 7px; padding: 4px 6px;
     }
     #selbox {
       position: absolute; display: none; z-index: 5; pointer-events: none;
-      border: 1px solid rgba(127, 208, 255, .8);
-      background: rgba(127, 208, 255, .08);
+      border: 2px solid rgba(127, 224, 255, .9); border-radius: 3px;
+      background: rgba(127, 224, 255, .1);
     }
     #banner {
       position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%);
-      z-index: 20; display: none; font: 700 42px/1.2 Georgia, serif; color: #f0d8a0;
-      text-shadow: 0 2px 12px #000; user-select: none; pointer-events: none;
-      text-align: center;
+      z-index: 20; display: none; font: 700 46px/1.2 Georgia, serif; color: var(--gold);
+      text-shadow: 0 3px 0 #4a2e12, 0 0 24px rgba(0, 0, 0, .9); user-select: none; pointer-events: none;
+      text-align: center; letter-spacing: .02em;
     }
     #banner:not(:empty) { display: block; }
+    @media (max-width: 700px) {
+      #hud { font-size: 10.5px; white-space: pre-wrap; max-width: calc(100vw - 44px); padding: 6px 10px; }
+      #unitcard { top: auto; bottom: 50%; font-size: 10.5px; }
+      #hint { bottom: auto; top: 128px; max-width: calc(100vw - 40px); font-size: 11px; }
+      #bottombar { bottom: 10px; gap: 4px 6px; padding: 6px 8px; }
+      #bottombar button { padding: 3px 7px; font-size: 11px; }
+      #banner { font-size: 32px; }
+    }
   </style>
 </head>
 <body>

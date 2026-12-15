@@ -37,38 +37,54 @@ export interface MissionButton { campaignId: string; missionId: string; title: s
 
 const CSS = `
 .dow-screen { position:absolute; inset:0; z-index:30; display:flex; flex-direction:column;
-  align-items:center; justify-content:center; background:rgba(8,10,16,.92);
-  font:14px/1.6 ui-monospace,Menlo,monospace; color:#dfe6f2; overflow:auto; padding:24px; }
-.dow-screen h1 { font:700 34px/1.2 Georgia,serif; color:#f0d8a0; margin:0 0 8px; }
-.dow-screen h2 { font:600 20px/1.3 Georgia,serif; color:#e8c88a; margin:0 0 12px; }
-.dow-screen .sub { color:#9fb0cc; margin-bottom:20px; max-width:640px; text-align:center; }
-.dow-btn { display:block; margin:6px auto; min-width:280px; text-align:center;
-  font:14px ui-monospace,Menlo,monospace; color:#dfe6f2; cursor:pointer;
-  background:rgba(30,40,60,.9); border:1px solid #4a5a7a; border-radius:6px; padding:9px 18px; }
-.dow-btn:hover { background:rgba(50,66,96,.95); border-color:#7a8ab0; }
+  align-items:center; justify-content:center; overflow:auto; padding:24px; box-sizing:border-box;
+  font:600 14px/1.6 'Trebuchet MS','Segoe UI',system-ui,sans-serif; color:#f1e6d0;
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 108%, rgba(255,150,60,.55), rgba(255,150,60,0) 70%),
+    radial-gradient(circle at 78% 18%, rgba(255,240,200,.35) 0 3%, rgba(255,240,200,0) 4%),
+    linear-gradient(176deg, rgba(0,0,0,0) 62%, #1d2a1c 62.2%, #142014 100%),
+    linear-gradient(170deg, rgba(0,0,0,0) 54%, #2c3a2a 54.2%, #233021 100%),
+    linear-gradient(186deg, rgba(0,0,0,0) 48%, #3c4436 48.2%, #2a3228 100%),
+    linear-gradient(180deg, #24304a 0%, #6a4a5a 38%, #d0805a 58%, #3a2a22 100%); }
+.dow-screen > * { position:relative; }
+.dow-screen h1 { font:700 46px/1.15 Georgia,serif; color:#f6d68e; margin:0 0 6px; letter-spacing:.02em;
+  text-shadow:0 3px 0 #5a3412, 0 0 28px rgba(0,0,0,.8); text-align:center; }
+.dow-screen h2 { font:700 24px/1.3 Georgia,serif; color:#f0c878; margin:0 0 14px; text-shadow:0 2px 0 #3a220c, 0 0 18px rgba(0,0,0,.8); text-align:center; }
+.dow-screen .sub { color:#f4e4c4; margin-bottom:18px; max-width:640px; text-align:center; text-shadow:0 1px 3px rgba(0,0,0,.9); }
+.dow-btn { display:block; margin:6px auto; min-width:280px; text-align:center; cursor:pointer;
+  font:700 15px 'Trebuchet MS','Segoe UI',system-ui,sans-serif; color:#fbefd6; letter-spacing:.03em;
+  background:linear-gradient(180deg,#7a5634,#4e3520); border:2px solid #c39a5c; border-radius:10px; padding:9px 18px;
+  box-shadow:0 3px 0 #26180c, 0 6px 14px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,230,180,.3);
+  text-shadow:0 1px 0 rgba(0,0,0,.6); }
+.dow-btn:hover { background:linear-gradient(180deg,#956b40,#634428); border-color:#f6d68e; }
+.dow-btn:active { transform:translateY(2px); box-shadow:0 1px 0 #26180c; }
 .dow-btn:disabled { opacity:.4; cursor:default; }
-.dow-btn.small { min-width:120px; display:inline-block; margin:3px; padding:6px 12px; font-size:12px; }
+.dow-btn.small { min-width:120px; display:inline-block; margin:3px; padding:6px 12px; font-size:13px; }
 .dow-list { width:min(680px,90vw); }
 .dow-row { display:flex; justify-content:space-between; align-items:center; gap:12px;
-  padding:8px 12px; margin:4px 0; background:rgba(20,28,42,.8); border:1px solid #2a3550;
-  border-radius:6px; cursor:pointer; }
-.dow-row:hover { background:rgba(38,50,74,.9); border-color:#5a6a96; }
-.dow-row .meta { color:#9fb0cc; font-size:12px; }
-.dow-row.done::after { content:' ✓'; color:#8fd08f; }
-.dow-cols { display:flex; gap:32px; flex-wrap:wrap; justify-content:center; }
-.dow-card { width:220px; padding:14px; background:rgba(20,28,42,.85); border:1px solid #3a4a6a;
-  border-radius:8px; cursor:pointer; text-align:center; }
-.dow-card:hover { border-color:#8aa0d0; background:rgba(34,46,70,.9); }
-.dow-card h3 { margin:0 0 6px; color:#f0d8a0; font-size:15px; }
-.dow-card .meta { font-size:11px; color:#9fb0cc; }
-.dow-stats { font-size:15px; line-height:1.9; margin:14px 0; }
-.dow-stats b { color:#f0d8a0; }
-.dow-help { max-width:640px; text-align:left; font-size:13px; line-height:1.8; }
-.dow-help kbd { background:#1c2434; border:1px solid #3a4a6a; border-radius:3px; padding:0 5px; }
-.dow-opt { margin:10px 0; }
-.dow-opt label { margin-right:12px; color:#9fb0cc; }
-.dow-opt input[type=range] { vertical-align:middle; }
-.dow-obj { color:#e8c88a; }
+  padding:10px 14px; margin:5px 0; cursor:pointer; border-radius:10px;
+  background:linear-gradient(180deg,rgba(60,44,28,.92),rgba(36,26,17,.92)); border:2px solid #8a6a3e;
+  box-shadow:0 3px 10px rgba(0,0,0,.4); }
+.dow-row:hover { border-color:#f6d68e; background:linear-gradient(180deg,rgba(84,62,38,.95),rgba(50,36,23,.95)); }
+.dow-row .meta { color:#d8bf92; font-size:12px; }
+.dow-row.done::after { content:' ✓'; color:#9fe08f; }
+.dow-cols { display:flex; gap:22px; flex-wrap:wrap; justify-content:center; margin-bottom:10px; }
+.dow-card { width:220px; padding:16px 14px; cursor:pointer; text-align:center; border-radius:14px;
+  background:linear-gradient(180deg,rgba(66,48,30,.95),rgba(36,26,17,.95)); border:2px solid #a47c45;
+  box-shadow:0 6px 18px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,230,180,.2); transition:transform .12s; }
+.dow-card:hover { border-color:#f6d68e; transform:translateY(-3px); }
+.dow-card h3 { margin:0 0 6px; color:#f6d68e; font:700 17px/1.3 Georgia,serif; }
+.dow-card .meta { font-size:12px; color:#d8bf92; }
+.dow-stats { font-size:16px; line-height:1.9; margin:14px 0; padding:12px 26px; border-radius:12px; text-align:center;
+  background:rgba(30,22,15,.85); border:2px solid #a47c45; }
+.dow-stats b { color:#f6d68e; }
+.dow-help { max-width:640px; text-align:left; font-size:14px; line-height:1.9; padding:16px 22px; border-radius:12px;
+  background:rgba(30,22,15,.88); border:2px solid #a47c45; }
+.dow-help kbd { background:#3a2a1a; border:1px solid #c39a5c; border-radius:4px; padding:0 6px; color:#f6d68e; }
+.dow-opt { margin:10px 0; padding:8px 16px; border-radius:10px; background:rgba(30,22,15,.85); border:1px solid #8a6a3e; }
+.dow-opt label { margin-right:12px; color:#f0c878; }
+.dow-opt input[type=range] { vertical-align:middle; accent-color:#e0a850; }
+.dow-obj { color:#ffd88a; }
 #screen-root { position:absolute; inset:0; z-index:30; pointer-events:none; }
 #screen-root > * { pointer-events:auto; }
 `;
