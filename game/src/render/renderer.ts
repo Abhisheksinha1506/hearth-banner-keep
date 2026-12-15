@@ -188,34 +188,54 @@ const COLOR_MAP_RES = 4;
 const BORDER_JITTER = 0.45;
 
 /**
- * Builds a colour map with COLOR_MAP_RES pixels per tile. Each pixel takes the
- * colour of a tile picked near it with a small random offset, so borders between
- * terrain types come out ragged and natural instead of square. Drawn scaled up
- * with smoothing, the ragged pixels soften into blended transitions.
+ * For every colour-map pixel, picks the tile whose colour it shows: the tile
+ * under it, nudged by a small random offset so terrain borders come out
+ * ragged and natural instead of square. Depends only on world size and seed,
+ * so it is computed once per world.
  */
-function buildColorMap(world: World, out: HTMLCanvasElement): void {
+function makePickMap(world: World): Int32Array {
   const W = world.width * COLOR_MAP_RES, H = world.height * COLOR_MAP_RES;
-  if (out.width !== W || out.height !== H) { out.width = W; out.height = H; }
-  const g = out.getContext('2d')!;
-  const img = g.createImageData(W, H);
+  const pick = new Int32Array(W * H);
   for (let py = 0; py < H; py++) {
     for (let px = 0; px < W; px++) {
       const jx = (hash2(px, py, world.seed + 3) - 0.5) * 2 * BORDER_JITTER;
       const jy = (hash2(py, px, world.seed + 5) - 0.5) * 2 * BORDER_JITTER;
       const tx = Math.min(world.width - 1, Math.max(0, Math.floor((px + 0.5) / COLOR_MAP_RES + jx)));
       const ty = Math.min(world.height - 1, Math.max(0, Math.floor((py + 0.5) / COLOR_MAP_RES + jy)));
-      const cols = TERRAIN_COLORS[world.terrain[world.idx(tx, ty)]];
-      const n = parseInt(cols[Math.floor(hash2(tx, ty, world.seed + 1) * 3)].slice(1), 16);
-      const o = (py * W + px) * 4;
-      img.data[o] = (n >> 16) & 255; img.data[o + 1] = (n >> 8) & 255; img.data[o + 2] = n & 255; img.data[o + 3] = 255;
+      pick[py * W + px] = world.idx(tx, ty);
     }
   }
+  return pick;
+}
+
+/**
+ * Paints the colour map (COLOR_MAP_RES pixels per tile) from the current
+ * terrain. Drawn scaled up with smoothing, the ragged borders soften into
+ * blended transitions.
+ */
+function buildColorMap(world: World, out: HTMLCanvasElement, pick: Int32Array): void {
+  const W = world.width * COLOR_MAP_RES, H = world.height * COLOR_MAP_RES;
+  if (out.width !== W || out.height !== H) { out.width = W; out.height = H; }
+  const tileColor = new Uint32Array(world.width * world.height);
+  for (let ty = 0; ty < world.height; ty++) {
+    for (let tx = 0; tx < world.width; tx++) {
+      const i = world.idx(tx, ty);
+      const cols = TERRAIN_COLORS[world.terrain[i]];
+      const n = parseInt(cols[Math.floor(hash2(tx, ty, world.seed + 1) * 3)].slice(1), 16);
+      // ImageData is RGBA bytes; as a little-endian Uint32 that reads ABGR
+      tileColor[i] = (255 << 24 | (n & 255) << 16 | ((n >> 8) & 255) << 8 | (n >> 16) & 255) >>> 0;
+    }
+  }
+  const g = out.getContext('2d')!;
+  const img = g.createImageData(W, H);
+  const px32 = new Uint32Array(img.data.buffer);
+  for (let k = 0; k < pick.length; k++) px32[k] = tileColor[pick[k]];
   g.putImageData(img, 0, 0);
 }
 
 /** Opacity of per-tile texture detail over the blended colour map. */
 const TEXTURE_ALPHA = 0.65;
-/** Seconds between colour-map rebuilds, so terrain changes (trenches, spells) show up. */
+/** Seconds between checks for terrain changes (spells turn tiles to sand or rock). */
 const COLOR_MAP_REFRESH_S = 1;
 
 // ---------- resource nodes ----------
@@ -707,6 +727,8 @@ export class Renderer {
   private colorMap: HTMLCanvasElement;
   private colorMapWorld: World | null = null;
   private colorMapTime = 0;
+  private colorMapPick: Int32Array | null = null;
+  private colorMapTerrain: Terrain[] = [];
 
   constructor(private canvas: HTMLCanvasElement, viewW: number, viewH: number) {
     this.ctx = canvas.getContext('2d')!;
@@ -755,13 +777,28 @@ export class Renderer {
     ctx.translate(-cam.x, -cam.y);
 
     // terrain: blended colour map, then per-tile texture detail
-    if (this.colorMapWorld !== world || time - this.colorMapTime > COLOR_MAP_REFRESH_S || time < this.colorMapTime) {
-      buildColorMap(world, this.colorMap);
-      this.colorMapWorld = world; this.colorMapTime = time;
+    if (this.colorMapWorld !== world) {
+      this.colorMapPick = makePickMap(world);
+      this.colorMapTerrain = [];
+      this.colorMapWorld = world; this.colorMapTime = -Infinity;
     }
+    if (time - this.colorMapTime > COLOR_MAP_REFRESH_S || time < this.colorMapTime) {
+      this.colorMapTime = time;
+      const t = world.terrain, seen = this.colorMapTerrain;
+      let changed = seen.length !== t.length;
+      for (let i = 0; !changed && i < t.length; i++) changed = seen[i] !== t[i];
+      if (changed) {
+        buildColorMap(world, this.colorMap, this.colorMapPick!);
+        this.colorMapTerrain = Array.from(t);
+      }
+    }
+    // only the visible part (plus a one-tile margin) is scaled, so cost tracks the screen, not the world
+    const cx0 = Math.max(0, tx0 - 1), cy0 = Math.max(0, ty0 - 1);
+    const cx1 = Math.min(world.width, tx1 + 2), cy1 = Math.min(world.height, ty1 + 2);
     ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = 'high';
-    ctx.drawImage(this.colorMap, 0, 0, world.width * TILE, world.height * TILE);
+    ctx.imageSmoothingQuality = 'low';
+    ctx.drawImage(this.colorMap, cx0 * COLOR_MAP_RES, cy0 * COLOR_MAP_RES, (cx1 - cx0) * COLOR_MAP_RES, (cy1 - cy0) * COLOR_MAP_RES,
+      cx0 * TILE, cy0 * TILE, (cx1 - cx0) * TILE, (cy1 - cy0) * TILE);
     ctx.globalAlpha = TEXTURE_ALPHA;
     for (let ty = ty0; ty <= ty1; ty++) {
       for (let tx = tx0; tx <= tx1; tx++) {
@@ -832,7 +869,7 @@ export class Renderer {
       if (n.x < tx0 - 1 || n.x > tx1 + 1 || n.y < ty0 - 1 || n.y > ty1 + 1) continue;
       if (world.fog[world.idx(n.x, n.y)] === FOG_HIDDEN) continue;
       const sp = cam.worldToScreen(n.x * TILE + TILE / 2, n.y * TILE + TILE / 2);
-      list.push({ y: sp.y, draw: () => drawNodeIcon(ctx, n.kind, sp.x, sp.y, nodeScale, time, n.x * 7 + n.y * 13) });
+      list.push({ y: sp.y, draw: () => drawNodeIcon(ctx, n.kind, sp.x, sp.y, nodeScale * cam.zoom, time, n.x * 7 + n.y * 13) });
     }
     for (const b of buildings) {
       const c = buildingCenter(b);
