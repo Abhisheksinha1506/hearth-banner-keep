@@ -9,7 +9,7 @@ Prehistoric real-time strategy: grow a tribe, build a village, research magic an
 **Play it:** https://hearth-banner-keep.vercel.app
 
 
-![hearth-banner-keep Architecture](docs/architecture.svg)
+![Screenshot of Hearth Banner Keep](docs/screenshot.jpg)
 
 ## Features
 
